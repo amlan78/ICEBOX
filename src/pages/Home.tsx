@@ -15,7 +15,7 @@ const seasonCopy: Record<Season, { title: string; blurb: string; photo: string }
 
 const todo = [
   { label: 'Get on the lake', photo: 'boat-bay', to: '/search?category=boat-rentals' },
-  { label: 'Go fishing', photo: 'kabetogama', to: '/search?category=fishing-trips' },
+  { label: 'Go fishing', photo: 'boat-wake', to: '/search?category=fishing-trips' },
   { label: 'Ride the trails', photo: 'snowmobile', to: '/search?category=snowmobiling' },
   { label: 'Mush a dog team', photo: 'dog-sled', to: '/search?category=dog-sledding' },
   { label: 'Stay on a houseboat', photo: 'houseboat', to: '/search?category=houseboats' },
@@ -33,8 +33,8 @@ export default function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="relative isolate flex min-h-[78vh] items-center overflow-hidden">
-        <div className="absolute inset-0 -z-10"><Photo k="hero-islands" alt="Islands scattered across a lake in Voyageurs National Park" className="h-full w-full" eager /></div>
+      <section className="relative isolate flex min-h-[560px] h-[calc(100svh-110px)] max-h-[860px] items-center overflow-hidden">
+        <div className="absolute inset-0 -z-10"><Photo k="hero-islands" alt="Islands scattered across a lake in Voyageurs National Park" className="h-full w-full scale-110" eager /></div>
         <div className="absolute inset-0 -z-10 bg-night/55" />
         <div className="container-x py-20 text-center text-white">
           <p className="eyebrow">Rainy Lake to Crane Lake</p>
@@ -82,9 +82,9 @@ export default function Home() {
             <div><p className="eyebrow">Search by location</p><h2 className="font-display text-5xl leading-none">Where to go</h2></div>
             <Link to="/destinations" className="btn-ghost-light">All destinations</Link>
           </div>
-          <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
             {dests.map((d, i) => (
-              <Link key={d.slug} to={`/destinations/${d.slug}`} className={`group relative block overflow-hidden ${i < 2 ? 'aspect-[4/5] lg:col-span-2 lg:aspect-[16/10]' : 'aspect-[4/5]'}`}>
+              <Link key={d.slug} to={`/destinations/${d.slug}`} className={`group relative block overflow-hidden ${i < 2 ? 'aspect-[4/3] lg:col-span-3 lg:aspect-[16/9]' : 'aspect-[4/3] lg:col-span-2'}`}>
                 <Photo k={d.heroImage} alt={d.name} className="h-full w-full transition duration-500 group-hover:scale-105" />
                 <div className="absolute inset-0 bg-gradient-to-t from-night/90 via-transparent to-transparent" />
                 <div className="absolute bottom-4 left-4 right-4">

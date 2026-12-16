@@ -25,7 +25,7 @@ const desktopNav = ['/explore', '/adventures', '/stay', '/restaurants', '/destin
 
 export function Logo({ light = false }: { light?: boolean }) {
   return (
-    <Link to="/" className={`flex items-center gap-2.5 ${light ? 'text-white' : 'text-white'}`} aria-label="ICEBOX home">
+    <Link to="/" className={`flex shrink-0 items-center gap-2.5 ${light ? 'text-white' : 'text-white'}`} aria-label="ICEBOX home">
       <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" className="h-9 w-9" />
       <span className="leading-none">
         <span className="block font-display text-3xl tracking-[0.08em]">ICEBOX</span>
@@ -57,9 +57,9 @@ export default function Layout() {
       <header className="sticky top-0 z-40 bg-night text-white">
         <div className="container-x flex h-[72px] items-center justify-between gap-4">
           <Logo />
-          <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
+          <nav className="hidden flex-1 items-center justify-center gap-0 xl:flex" aria-label="Main">
             {nav.filter((n) => desktopNav.includes(n.to)).map((n) => (
-              <NavLink key={n.to} to={n.to} className={({ isActive }) => `whitespace-nowrap px-3 py-2 text-[13px] font-bold uppercase tracking-[0.12em] transition ${isActive ? 'text-ember' : 'text-white/85 hover:text-ember'}`}>
+              <NavLink key={n.to} to={n.to} className={({ isActive }) => `whitespace-nowrap px-2.5 py-2 text-[13px] font-bold uppercase tracking-[0.12em] transition ${isActive ? 'text-ember' : 'text-white/85 hover:text-ember'}`}>
                 {n.label}
               </NavLink>
             ))}
@@ -68,7 +68,7 @@ export default function Layout() {
             <Link to="/search" className="hidden p-2 text-white hover:text-ember sm:block" aria-label="Search">
               <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
             </Link>
-            <Link to="/business-with-icebox" className="btn-primary hidden whitespace-nowrap py-2! xl:inline-flex">List your business</Link>
+            <Link to="/business-with-icebox" className="btn-primary hidden whitespace-nowrap px-4! py-2! 2xl:inline-flex">List your business</Link>
             {session ? (
               <Link to="/account" className="whitespace-nowrap text-[13px] font-bold uppercase tracking-[0.12em] text-white hover:text-ember">My account</Link>
             ) : (
