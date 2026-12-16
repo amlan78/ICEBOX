@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useAuth } from '../lib/auth'
 import { isDemoMode } from '../lib/supabase'
+import { allCredits } from '../lib/photos'
 
 const YEAR = new Date().getFullYear()
 
@@ -24,9 +25,12 @@ const desktopNav = ['/explore', '/adventures', '/stay', '/restaurants', '/destin
 
 export function Logo({ light = false }: { light?: boolean }) {
   return (
-    <Link to="/" className={`flex items-center gap-2 font-display text-2xl font-bold tracking-tight ${light ? 'text-white' : 'text-night'}`}>
-      <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" className="h-8 w-8" />
-      ICEBOX
+    <Link to="/" className={`flex items-center gap-2.5 ${light ? 'text-white' : 'text-white'}`} aria-label="ICEBOX home">
+      <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" className="h-9 w-9" />
+      <span className="leading-none">
+        <span className="block font-display text-3xl tracking-[0.08em]">ICEBOX</span>
+        <span className="block text-[10px] font-semibold uppercase tracking-[0.28em] text-ember">Northern Minnesota</span>
+      </span>
     </Link>
   )
 }
@@ -46,29 +50,29 @@ export default function Layout() {
     <div className="flex min-h-screen flex-col">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-white focus:p-2">Skip to content</a>
       {isDemoMode && (
-        <div className="bg-amber-100 py-1.5 text-center text-xs text-amber-900">
+        <div className="bg-ember py-1.5 text-center text-xs font-semibold text-night">
           Preview mode: all businesses and listings shown are samples. Sign-up and registration need Supabase connected.
         </div>
       )}
-      <header className="sticky top-0 z-40 border-b border-deep/10 bg-white/95 backdrop-blur">
-        <div className="container-x flex h-16 items-center justify-between gap-4">
+      <header className="sticky top-0 z-40 bg-night text-white">
+        <div className="container-x flex h-[72px] items-center justify-between gap-4">
           <Logo />
           <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
             {nav.filter((n) => desktopNav.includes(n.to)).map((n) => (
-              <NavLink key={n.to} to={n.to} className={({ isActive }) => `whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-medium transition ${isActive ? 'bg-ice text-night' : 'text-deep/80 hover:text-night'}`}>
+              <NavLink key={n.to} to={n.to} className={({ isActive }) => `whitespace-nowrap px-3 py-2 text-[13px] font-bold uppercase tracking-[0.12em] transition ${isActive ? 'text-ember' : 'text-white/85 hover:text-ember'}`}>
                 {n.label}
               </NavLink>
             ))}
           </nav>
           <div className="flex items-center gap-2">
-            <Link to="/search" className="hidden rounded-full p-2 text-deep hover:bg-ice sm:block" aria-label="Search">
+            <Link to="/search" className="hidden p-2 text-white hover:text-ember sm:block" aria-label="Search">
               <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
             </Link>
             <Link to="/business-with-icebox" className="btn-primary hidden whitespace-nowrap py-2! xl:inline-flex">List your business</Link>
             {session ? (
-              <Link to="/account" className="btn-outline whitespace-nowrap py-2!">My account</Link>
+              <Link to="/account" className="whitespace-nowrap text-[13px] font-bold uppercase tracking-[0.12em] text-white hover:text-ember">My account</Link>
             ) : (
-              <Link to="/login" className="btn-outline whitespace-nowrap py-2!">Log in</Link>
+              <Link to="/login" className="whitespace-nowrap px-2 text-[13px] font-bold uppercase tracking-[0.12em] text-white hover:text-ember">Log in</Link>
             )}
             <button className="rounded-lg p-2" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-nav" aria-label="Menu">
               <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2">{open ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}</svg>
@@ -76,12 +80,12 @@ export default function Layout() {
           </div>
         </div>
         {open && (
-          <nav id="mobile-nav" className="border-t border-deep/10 bg-white" aria-label="All sections">
+          <nav id="mobile-nav" className="border-t border-white/10 bg-night" aria-label="All sections">
             <div className="container-x grid gap-1 py-3 sm:grid-cols-2">
-              <NavLink to="/" className="rounded-lg px-3 py-2 text-sm font-medium hover:bg-ice">Home</NavLink>
-              <NavLink to="/search" className="rounded-lg px-3 py-2 text-sm font-medium hover:bg-ice">Search</NavLink>
+              <NavLink to="/" className="px-3 py-2 text-sm font-bold uppercase tracking-[0.1em] text-white/85 hover:text-ember">Home</NavLink>
+              <NavLink to="/search" className="px-3 py-2 text-sm font-bold uppercase tracking-[0.1em] text-white/85 hover:text-ember">Search</NavLink>
               {nav.map((n) => (
-                <NavLink key={n.to} to={n.to} className="rounded-lg px-3 py-2 text-sm font-medium hover:bg-ice">{n.label}</NavLink>
+                <NavLink key={n.to} to={n.to} className="px-3 py-2 text-sm font-bold uppercase tracking-[0.1em] text-white/85 hover:text-ember">{n.label}</NavLink>
               ))}
             </div>
           </nav>
@@ -96,10 +100,10 @@ export default function Layout() {
         <div className="container-x grid gap-8 py-12 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <Logo light />
-            <p className="mt-3 text-sm text-ice/70">Discover the North. Experience the Adventure.</p>
+            <p className="mt-4 font-script text-2xl text-white/80">Discover the North.</p>
           </div>
           <div>
-            <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-white">Explore</h2>
+            <h2 className="mb-3 font-display text-xl tracking-[0.08em] text-ember">Explore</h2>
             <ul className="space-y-2 text-sm text-ice/80">
               <li><Link to="/destinations">Destinations</Link></li>
               <li><Link to="/adventures">Adventures</Link></li>
@@ -109,7 +113,7 @@ export default function Layout() {
             </ul>
           </div>
           <div>
-            <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-white">For businesses</h2>
+            <h2 className="mb-3 font-display text-xl tracking-[0.08em] text-ember">For businesses</h2>
             <ul className="space-y-2 text-sm text-ice/80">
               <li><Link to="/business-with-icebox">Plans & pricing</Link></li>
               <li><Link to="/business/register">Register your business</Link></li>
@@ -117,7 +121,7 @@ export default function Layout() {
             </ul>
           </div>
           <div>
-            <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-white">ICEBOX</h2>
+            <h2 className="mb-3 font-display text-xl tracking-[0.08em] text-ember">ICEBOX</h2>
             <ul className="space-y-2 text-sm text-ice/80">
               <li><Link to="/about">About ICEBOX</Link></li>
               <li>Contact: hello@example.com</li>
@@ -126,6 +130,12 @@ export default function Layout() {
             </ul>
           </div>
         </div>
+        {allCredits().length > 0 && (
+          <details className="container-x pb-4 text-xs text-ice/50">
+            <summary className="cursor-pointer">Photo credits</summary>
+            <ul className="mt-2 grid gap-1 sm:grid-cols-2">{allCredits().map(([k, c]) => <li key={k}>{c}</li>)}</ul>
+          </details>
+        )}
         <div className="border-t border-white/10 py-4 text-center text-xs text-ice/60">© {YEAR} ICEBOX. Northern Minnesota.</div>
       </footer>
     </div>

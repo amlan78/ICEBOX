@@ -20,7 +20,7 @@ export default function BusinessRegister() {
   if (!isDemoMode && !loading && !session) {
     return (
       <div className="container-x max-w-xl py-16 text-center">
-        <h1 className="font-display text-3xl font-bold">Register your business</h1>
+        <h1 className="font-display text-5xl leading-none">Register your business</h1>
         <p className="mt-3 text-deep/80">First create a free ICEBOX account (or log in). You'll come straight back here to add your business details.</p>
         <div className="mt-6 flex justify-center gap-3">
           <Link to="/register?next=/business/register" className="btn-primary">Create account</Link>
@@ -70,7 +70,7 @@ export default function BusinessRegister() {
   if (status === 'done') {
     return (
       <div className="container-x max-w-xl py-16 text-center">
-        <h1 className="font-display text-3xl font-bold">Thanks, your application is in.</h1>
+        <h1 className="font-display text-5xl leading-none">Thanks, your application is in.</h1>
         <p className="mt-3 text-deep/80">
           {isDemoMode ? 'Preview mode: nothing was saved. Connect Supabase to store registrations.' : 'Your business is pending verification. We\'ll email you when an ICEBOX administrator approves it, and then it goes live in search.'}
         </p>
@@ -81,11 +81,11 @@ export default function BusinessRegister() {
 
   return (
     <div className="container-x max-w-3xl py-12">
-      <h1 className="font-display text-4xl font-bold">Register your business</h1>
+      <h1 className="font-display text-6xl leading-none">Register your business</h1>
       <p className="mt-2 text-deep/80">Tell us about your business. Every application is reviewed before it's listed publicly.</p>
       <form onSubmit={onSubmit} className="mt-8 space-y-8">
-        <fieldset className="grid gap-4 rounded-2xl bg-white p-6 ring-1 ring-deep/10 sm:grid-cols-2">
-          <legend className="px-1 font-display text-lg font-semibold">Business</legend>
+        <fieldset className="grid gap-4 rounded-sm bg-white p-6 ring-1 ring-deep/10 sm:grid-cols-2">
+          <legend className="px-1 font-display text-2xl leading-none">Business</legend>
           <div className="sm:col-span-2"><label className="label" htmlFor="name">Business name *</label><input id="name" name="name" required maxLength={120} className="field" /></div>
           <div><label className="label" htmlFor="category">Business category *</label>
             <select id="category" name="category" required className="field" defaultValue="">
@@ -95,8 +95,8 @@ export default function BusinessRegister() {
           <div className="sm:col-span-2"><label className="label" htmlFor="description">Description *</label><textarea id="description" name="description" required rows={4} maxLength={2000} className="field" /></div>
         </fieldset>
 
-        <fieldset className="grid gap-4 rounded-2xl bg-white p-6 ring-1 ring-deep/10 sm:grid-cols-2">
-          <legend className="px-1 font-display text-lg font-semibold">Contact</legend>
+        <fieldset className="grid gap-4 rounded-sm bg-white p-6 ring-1 ring-deep/10 sm:grid-cols-2">
+          <legend className="px-1 font-display text-2xl leading-none">Contact</legend>
           <div><label className="label" htmlFor="contact">Owner / contact name *</label><input id="contact" name="contact" required className="field" autoComplete="name" /></div>
           <div><label className="label" htmlFor="email">Email *</label><input id="email" name="email" type="email" required className="field" autoComplete="email" defaultValue={session?.user.email ?? ''} /></div>
           <div><label className="label" htmlFor="phone">Phone</label><input id="phone" name="phone" type="tel" className="field" autoComplete="tel" /></div>
@@ -105,8 +105,8 @@ export default function BusinessRegister() {
           <div><label className="label" htmlFor="zip">ZIP code</label><input id="zip" name="zip" inputMode="numeric" pattern="[0-9]{5}" className="field" autoComplete="postal-code" /></div>
         </fieldset>
 
-        <fieldset className="rounded-2xl bg-white p-6 ring-1 ring-deep/10">
-          <legend className="px-1 font-display text-lg font-semibold">Service areas</legend>
+        <fieldset className="rounded-sm bg-white p-6 ring-1 ring-deep/10">
+          <legend className="px-1 font-display text-2xl leading-none">Service areas</legend>
           <div className="grid gap-2 sm:grid-cols-2">
             {getDestinations().map((d) => (
               <label key={d.slug} className="flex items-center gap-2 text-sm">
@@ -117,8 +117,8 @@ export default function BusinessRegister() {
           </div>
         </fieldset>
 
-        <fieldset className="grid gap-4 rounded-2xl bg-white p-6 ring-1 ring-deep/10">
-          <legend className="px-1 font-display text-lg font-semibold">Verification & plan</legend>
+        <fieldset className="grid gap-4 rounded-sm bg-white p-6 ring-1 ring-deep/10">
+          <legend className="px-1 font-display text-2xl leading-none">Verification & plan</legend>
           <div><label className="label" htmlFor="verification">Business registration or license info</label>
             <input id="verification" name="verification" className="field" placeholder="e.g. Minnesota Secretary of State file number" />
             <p className="mt-1 text-xs text-deep/60">Only ICEBOX administrators see this. Photos and logo can be added from your dashboard after approval.</p></div>

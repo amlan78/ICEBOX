@@ -8,14 +8,14 @@ export default function BusinessWithIcebox() {
     <div className="container-x py-12">
       <div className="max-w-3xl">
         <p className="text-sm font-semibold uppercase tracking-[0.2em] text-ember">For local businesses</p>
-        <h1 className="mt-2 font-display text-4xl font-bold sm:text-5xl">Get found by visitors planning their trip north.</h1>
+        <h1 className="mt-2 font-display text-6xl leading-none sm:text-5xl">Get found by visitors planning their trip north.</h1>
         <p className="mt-4 text-lg text-deep/80">Create a profile, list your activities or rooms, and send travelers to your booking page. ICEBOX reviews every business before it goes live.</p>
       </div>
       <div className="mt-10 grid gap-6 lg:grid-cols-3">
         {plans.map((p) => (
-          <div key={p.tier} className={`flex flex-col rounded-2xl bg-white p-6 ring-1 ${p.tier === 'professional' ? 'ring-2 ring-ember' : 'ring-deep/10'}`}>
-            {p.tier === 'professional' && <span className="mb-2 self-start rounded-full bg-ember px-2.5 py-0.5 text-xs font-semibold text-white">Most popular</span>}
-            <h2 className="font-display text-2xl font-bold">{p.name}</h2>
+          <div key={p.tier} className={`flex flex-col rounded-sm bg-white p-6 ring-1 ${p.tier === 'professional' ? 'ring-2 ring-ember' : 'ring-deep/10'}`}>
+            {p.tier === 'professional' && <span className="mb-2 self-start rounded-sm bg-ember px-2.5 py-0.5 text-xs font-semibold text-white">Most popular</span>}
+            <h2 className="font-display text-4xl leading-none">{p.name}</h2>
             <p className="mt-2"><span className="text-4xl font-bold">${p.monthly}</span><span className="text-deep/60">/month</span></p>
             <dl className="mt-6 space-y-2 text-sm">
               {p.features.map(([k, v]) => (

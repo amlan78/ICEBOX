@@ -1,25 +1,29 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Fraunces", ui-serif, Georgia, serif;
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --color-night: #0b1d2e;
-  --color-deep: #12324d;
-  --color-lake: #1f6f9f;
-  --color-ice: #dbeef7;
-  --color-frost: #f4f9fc;
-  --color-pine: #1f4d3a;
-  --color-ember: #e0793a;
-  --color-aurora: #46c79a;
+  --font-display: "Bebas Neue", Impact, "Arial Narrow", sans-serif;
+  --font-script: "Yellowtail", cursive;
+  --font-sans: "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
+  --color-night: #0a1f30;
+  --color-deep: #123a58;
+  --color-lake: #1d5f8a;
+  --color-ice: #e6eef2;
+  --color-frost: #f6f3ee;
+  --color-pine: #23453a;
+  --color-ember: #f2b54a;
+  --color-ember-dark: #d99a2b;
+  --color-aurora: #7fd6b2;
 }
 
 html { scroll-behavior: smooth; }
-body { @apply bg-frost text-night font-sans antialiased; }
+body { @apply bg-frost text-night font-sans antialiased text-[17px]; }
 :focus-visible { outline: 3px solid var(--color-ember); outline-offset: 2px; }
+h1, h2, h3 { letter-spacing: 0.01em; }
 
-@utility btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition disabled:opacity-60 bg-ember text-white hover:bg-[#c9652a]; }
-@utility btn-outline { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition disabled:opacity-60 border border-deep/30 text-deep hover:bg-deep hover:text-white; }
-@utility btn-ghost-light { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition disabled:opacity-60 border border-white/50 text-white hover:bg-white hover:text-night; }
-@utility field { @apply w-full rounded-lg border border-deep/20 bg-white px-3 py-2 text-sm focus:border-lake focus:outline-none focus:ring-2 focus:ring-lake/30; }
-@utility label { @apply mb-1 block text-sm font-medium text-deep; }
+@utility btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-sm px-6 py-3 text-sm font-bold uppercase tracking-[0.14em] transition disabled:opacity-60 bg-ember text-night hover:bg-ember-dark; }
+@utility btn-outline { @apply inline-flex items-center justify-center gap-2 rounded-sm px-5 py-2.5 text-sm font-bold uppercase tracking-[0.12em] transition disabled:opacity-60 border-2 border-deep text-deep hover:bg-deep hover:text-white; }
+@utility btn-ghost-light { @apply inline-flex items-center justify-center gap-2 rounded-sm px-6 py-3 text-sm font-bold uppercase tracking-[0.14em] transition border-2 border-ember text-ember hover:bg-ember hover:text-night; }
+@utility field { @apply w-full rounded-sm border border-deep/25 bg-white px-3 py-2.5 text-base focus:border-lake focus:outline-none focus:ring-2 focus:ring-lake/30; }
+@utility label { @apply mb-1 block text-sm font-semibold text-deep; }
 @utility container-x { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+@utility eyebrow { @apply font-script text-2xl text-ember; }

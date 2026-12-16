@@ -14,7 +14,7 @@ const kindColor: Record<string, string> = { activity: '#e0793a', accommodation: 
 export default function MapView({ listings }: { listings: Listing[] }) {
   return (
     <div>
-    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-gradient-to-br from-[#cfe6d8] to-[#a9d3c0] ring-1 ring-deep/10">
+    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-sm bg-gradient-to-br from-[#cfe6d8] to-[#a9d3c0] ring-1 ring-deep/10">
       <div className="absolute inset-x-0 top-0 h-[22%] bg-[#9cc9e3]/70" aria-hidden />
       <span className="absolute left-3 top-2 text-[10px] font-semibold uppercase tracking-widest text-deep/60">Ontario, Canada</span>
       {getDestinations().map((d) => {

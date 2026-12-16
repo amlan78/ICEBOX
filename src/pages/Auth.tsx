@@ -40,9 +40,9 @@ export function Register() {
 
   return (
     <div className="container-x max-w-md py-16">
-      <h1 className="font-display text-3xl font-bold">Create your account</h1>
+      <h1 className="font-display text-5xl leading-none">Create your account</h1>
       <p className="mt-2 text-sm text-deep/70">Save favorites and plan trips. Browsing never needs an account.</p>
-      <form onSubmit={onSubmit} className="mt-6 space-y-4 rounded-2xl bg-white p-6 ring-1 ring-deep/10">
+      <form onSubmit={onSubmit} className="mt-6 space-y-4 rounded-sm bg-white p-6 ring-1 ring-deep/10">
         <DemoNote />
         <div><label className="label" htmlFor="r-name">Full name</label><input id="r-name" name="name" required className="field" autoComplete="name" /></div>
         <div><label className="label" htmlFor="r-email">Email</label><input id="r-email" name="email" type="email" required className="field" autoComplete="email" /></div>
@@ -80,8 +80,8 @@ export function Login() {
 
   return (
     <div className="container-x max-w-md py-16">
-      <h1 className="font-display text-3xl font-bold">Log in</h1>
-      <form onSubmit={onSubmit} className="mt-6 space-y-4 rounded-2xl bg-white p-6 ring-1 ring-deep/10">
+      <h1 className="font-display text-5xl leading-none">Log in</h1>
+      <form onSubmit={onSubmit} className="mt-6 space-y-4 rounded-sm bg-white p-6 ring-1 ring-deep/10">
         <DemoNote />
         <div><label className="label" htmlFor="l-email">Email</label><input id="l-email" name="email" type="email" required className="field" autoComplete="email" /></div>
         <div><label className="label" htmlFor="l-pw">Password</label><input id="l-pw" name="password" type="password" required className="field" autoComplete="current-password" /></div>
@@ -100,11 +100,11 @@ export function Account() {
   if (!session) return <Navigate to="/login?next=/account" replace />
   return (
     <div className="container-x max-w-2xl py-16">
-      <h1 className="font-display text-3xl font-bold">My account</h1>
+      <h1 className="font-display text-5xl leading-none">My account</h1>
       <p className="mt-2 text-deep/80">Signed in as {session.user.email}</p>
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
-        <div className="rounded-2xl bg-white p-5 ring-1 ring-deep/10"><h2 className="font-semibold">Saved favorites</h2><p className="mt-1 text-sm text-deep/70">Coming with the next update.</p></div>
-        <Link to="/business/register" className="rounded-2xl bg-white p-5 ring-1 ring-deep/10 hover:shadow-md"><h2 className="font-semibold">Register a business</h2><p className="mt-1 text-sm text-deep/70">Apply to list on ICEBOX.</p></Link>
+        <div className="rounded-sm bg-white p-5 ring-1 ring-deep/10"><h2 className="font-semibold">Saved favorites</h2><p className="mt-1 text-sm text-deep/70">Coming with the next update.</p></div>
+        <Link to="/business/register" className="rounded-sm bg-white p-5 ring-1 ring-deep/10 hover:shadow-md"><h2 className="font-semibold">Register a business</h2><p className="mt-1 text-sm text-deep/70">Apply to list on ICEBOX.</p></Link>
       </div>
       <button onClick={signOut} className="btn-outline mt-8">Sign out</button>
     </div>
