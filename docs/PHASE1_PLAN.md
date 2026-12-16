@@ -31,7 +31,8 @@ React 19 + TypeScript + Vite, Tailwind CSS v4, React Router, Supabase (Postgres,
 - `user_roles` (user, role).
 - `destinations` (slug, copy, travel info, coordinates, published flag) and `destination_relations`.
 - `categories` (kind: activity / accommodation / restaurant / attraction, SRS groups).
-- `businesses` (SRS 8.1 fields, `status`: pending / approved / rejected / suspended / deactivated, preferred plan, terms timestamp, verification info).
+- `businesses` (public SRS 8.1 fields, `status`: pending / approved / rejected / suspended / deactivated, preferred plan, terms timestamp, verification info).
+- `business_private` (owner contact name and verification info; owner, staff and ICEBOX staff only).
 - `business_members` (owner and staff, used by RLS).
 - `listings` one table for all kinds: shared fields (price range and unit, seasons, indoor/outdoor, family and pet friendly, offer, booking URL, rating, featured, status) plus a `details` JSON for kind-specific fields (bedrooms, capacity, duration, amenities). Full-text `tsvector` and trigram indexes for search.
 - `listing_media`, `favorites`, `audit_log`.
@@ -39,7 +40,7 @@ React 19 + TypeScript + Vite, Tailwind CSS v4, React Router, Supabase (Postgres,
 ## Security (RLS)
 
 - Public can read published destinations, categories, and listings that are published **and** whose business is approved.
-- Public business data goes through the `public_businesses` view (approved only, no verification or internal fields).
+- Approved businesses are publicly readable; private registration details live in `business_private`. RLS helper functions live in a non-exposed `private` schema.
 - A user can register a business only as themselves and only as `pending`. A trigger stops owners from changing their own status or approval fields; status changes are written to `audit_log`.
 - Business members manage their own listings and media; staff (admin, content manager) manage everything.
 - Verified locally on Postgres 16: self-approval is blocked, pending businesses' listings stay hidden, approval makes them public, and the change is audited.
@@ -50,7 +51,7 @@ React 19 + TypeScript + Vite, Tailwind CSS v4, React Router, Supabase (Postgres,
 
 ## To go live with Phase 1
 
-1. Create a Supabase project (free tier is enough to start), run the migration and `supabase/seed.sql`, set the two env vars.
+1. ~~Create a Supabase project~~ Done: `icebox` project, schema and seed applied.
 2. Switch the catalog reads in `src/lib/data.ts` from seed data to Supabase queries once real, approved listings exist.
 3. Replace illustrated placeholders with licensed Northern Minnesota photography.
 4. Write the privacy policy and terms.

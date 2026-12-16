@@ -42,12 +42,11 @@ export default function BusinessRegister() {
     setStatus('saving')
     setError('')
     const name = v('name')
-    const { error: err } = await supabase.from('businesses').insert({
+    const { data: biz, error: err1 } = await supabase.from('businesses').insert({
       owner_id: session.user.id,
       slug: `${slugify(name)}-${Math.random().toString(36).slice(2, 7)}`,
       name,
       business_category: v('category'),
-      contact_name: v('contact'),
       email: v('email'),
       phone: v('phone') || null,
       address: v('address') || null,
@@ -55,12 +54,16 @@ export default function BusinessRegister() {
       postal_code: v('zip') || null,
       website: v('website') || null,
       description: v('description'),
-      verification_info: v('verification') || null,
       preferred_plan: v('plan'),
       terms_accepted_at: new Date().toISOString(),
       status: 'pending',
       service_destination_ids: [], // resolved to destination ids once destinations are read from Supabase
-    })
+    }).select('id').single()
+    const err = err1 ?? (biz ? (await supabase.from('business_private').insert({
+      business_id: biz.id,
+      contact_name: v('contact'),
+      verification_info: v('verification') || null,
+    })).error : null)
     if (err) {
       setStatus('error')
       setError(err.message)

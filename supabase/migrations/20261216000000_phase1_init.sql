@@ -1,7 +1,7 @@
 -- ICEBOX Phase 1 schema: destinations, businesses, listings, profiles, roles, favorites.
 -- Phase 2+ tables (subscriptions, bookings, packages, events) are added in later migrations.
 
-create extension if not exists pg_trgm;
+create extension if not exists pg_trgm with schema extensions;
 
 -- ---------- Enums ----------
 create type public.app_role as enum (
@@ -236,7 +236,7 @@ create table public.listings (
   updated_at timestamptz not null default now()
 );
 create index listings_search_idx on public.listings using gin (search);
-create index listings_title_trgm_idx on public.listings using gin (title gin_trgm_ops);
+create index listings_title_trgm_idx on public.listings using gin (title extensions.gin_trgm_ops);
 create index listings_kind_status_idx on public.listings (kind, status);
 create index listings_destination_idx on public.listings (destination_id);
 create index listings_category_idx on public.listings (category_id);
