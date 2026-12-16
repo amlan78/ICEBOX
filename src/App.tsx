@@ -1,4 +1,7 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, HashRouter, Route, Routes } from 'react-router-dom'
+
+// Static previews (no server rewrites) build with VITE_HASH_ROUTER=1.
+const Router = import.meta.env.VITE_HASH_ROUTER ? HashRouter : BrowserRouter
 import Layout from './components/Layout'
 import { AuthProvider } from './lib/auth'
 import { Account, Login, Register } from './pages/Auth'
@@ -17,7 +20,7 @@ import SearchPage from './pages/SearchPage'
 export default function App() {
   return (
     <AuthProvider>
-      <BrowserRouter>
+      <Router>
         <Routes>
           <Route element={<Layout />}>
             <Route index element={<Home />} />
@@ -46,7 +49,7 @@ export default function App() {
             <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>
-      </BrowserRouter>
+      </Router>
     </AuthProvider>
   )
 }

@@ -25,7 +25,7 @@ const desktopNav = ['/explore', '/adventures', '/stay', '/restaurants', '/destin
 export function Logo({ light = false }: { light?: boolean }) {
   return (
     <Link to="/" className={`flex items-center gap-2 font-display text-2xl font-bold tracking-tight ${light ? 'text-white' : 'text-night'}`}>
-      <img src="/favicon.svg" alt="" className="h-8 w-8" />
+      <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" className="h-8 w-8" />
       ICEBOX
     </Link>
   )

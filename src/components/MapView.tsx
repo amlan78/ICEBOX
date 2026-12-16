@@ -13,6 +13,7 @@ const kindColor: Record<string, string> = { activity: '#e0793a', accommodation: 
 
 export default function MapView({ listings }: { listings: Listing[] }) {
   return (
+    <div>
     <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-gradient-to-br from-[#cfe6d8] to-[#a9d3c0] ring-1 ring-deep/10">
       <div className="absolute inset-x-0 top-0 h-[22%] bg-[#9cc9e3]/70" aria-hidden />
       <span className="absolute left-3 top-2 text-[10px] font-semibold uppercase tracking-widest text-deep/60">Ontario, Canada</span>
@@ -33,12 +34,13 @@ export default function MapView({ listings }: { listings: Listing[] }) {
           </Link>
         )
       })}
-      <div className="absolute bottom-2 right-2 flex gap-3 rounded-lg bg-white/90 px-3 py-1.5 text-[11px]">
+    </div>
+      <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-deep/80">
         {Object.entries(kindColor).map(([k, c]) => (
           <span key={k} className="flex items-center gap-1 capitalize"><span className="h-2.5 w-2.5 rounded-full" style={{ background: c }} />{k}</span>
         ))}
+        <span className="text-deep/60">Schematic map. Interactive Google Map arrives in Phase 4.</span>
       </div>
-      <span className="absolute bottom-2 left-3 text-[10px] text-deep/60">Schematic map. Interactive Google Map arrives in Phase 4.</span>
     </div>
   )
 }
