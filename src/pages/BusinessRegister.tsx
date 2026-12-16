@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../lib/auth'
+import { isStaffRole, useRoles } from '../lib/account'
 import { getDestination, getDestinations } from '../lib/data'
 import { getPlans } from '../lib/data'
 import { businessCategories, slugify } from '../lib/seed'
@@ -11,6 +12,9 @@ import type { PlanTier } from '../lib/types'
 export default function BusinessRegister() {
   usePageMeta('Register your business', 'Apply to list your business on ICEBOX.')
   const { session, loading } = useAuth()
+  const roles = useRoles()
+  const staff = isStaffRole(roles)
+  const isAdmin = !!roles?.includes('admin')
   const [params] = useSearchParams()
   const [status, setStatus] = useState<'idle' | 'saving' | 'done' | 'error'>('idle')
   const [error, setError] = useState('')
@@ -67,15 +71,30 @@ export default function BusinessRegister() {
     if (err) {
       setStatus('error')
       setError(err.message)
-    } else setStatus('done')
+      return
+    }
+    // Added by ICEBOX staff: approve right away and start a free 90-day trial so listings can go live.
+    if (staff && biz) {
+      const e2 = (await supabase.from('businesses').update({ status: 'approved', status_reason: null }).eq('id', biz.id)).error
+      const e3 = isAdmin ? (await supabase.from('subscriptions').upsert({
+        business_id: biz.id, tier: v('plan'), status: 'trial',
+        trial_ends_at: new Date(Date.now() + 90 * 864e5).toISOString(), note: 'Added by ICEBOX admin',
+      })).error : null
+      if (e2 || e3) {
+        setStatus('error')
+        setError(`Business saved, but: ${(e2 ?? e3)!.message}`)
+        return
+      }
+    }
+    setStatus('done')
   }
 
   if (status === 'done') {
     return (
       <div className="container-x max-w-xl py-16 text-center">
-        <h1 className="font-display text-5xl leading-none">Thanks, your application is in.</h1>
+        <h1 className="font-display text-5xl leading-none">{staff ? 'Business added.' : 'Thanks, your application is in.'}</h1>
         <p className="mt-3 text-deep/80">
-          {isDemoMode ? 'Preview mode: nothing was saved. Connect Supabase to store registrations.' : 'Your business is pending verification. We\'ll email you when an ICEBOX administrator approves it, and then it goes live in search.'}
+          {staff ? 'It is approved and has a free 90-day trial. Add its listings and photos from your dashboard, then hand it over to the owner from the admin page when they have an account.' : isDemoMode ? 'Preview mode: nothing was saved. Connect Supabase to store registrations.' : 'Your business is pending verification. We\'ll email you when an ICEBOX administrator approves it, and then it goes live in search.'}
         </p>
         <Link to={isDemoMode ? '/' : '/dashboard'} className="btn-outline mt-6">{isDemoMode ? 'Back to home' : 'Go to your dashboard'}</Link>
       </div>
@@ -84,8 +103,8 @@ export default function BusinessRegister() {
 
   return (
     <div className="container-x max-w-3xl py-12">
-      <h1 className="font-display text-6xl leading-none">Register your business</h1>
-      <p className="mt-2 text-deep/80">Tell us about your business. Every application is reviewed before it's listed publicly.</p>
+      <h1 className="font-display text-6xl leading-none">{staff ? 'Add a business' : 'Register your business'}</h1>
+      <p className="mt-2 text-deep/80">{staff ? "You're adding this as ICEBOX staff. It's approved right away with a free 90-day trial on the plan you pick, and you can hand it over to the owner later." : "Tell us about your business. Every application is reviewed before it's listed publicly."}</p>
       <form onSubmit={onSubmit} className="mt-8 space-y-8">
         <fieldset className="grid gap-4 rounded-sm bg-white p-6 ring-1 ring-deep/10 sm:grid-cols-2">
           <legend className="px-1 font-display text-2xl leading-none">Business</legend>

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { Navigate } from 'react-router-dom'
+import { Link, Navigate } from 'react-router-dom'
 import { isStaffRole, money, useRoles } from '../lib/account'
 import { useAuth } from '../lib/auth'
 import { usePageMeta } from '../lib/meta'
@@ -106,7 +106,7 @@ function Overview({ data }: { data: Row }) {
 }
 
 function Businesses({ rows, isAdmin, reload }: { rows: Row[]; isAdmin: boolean; reload: () => void }) {
-  const [filter, setFilter] = useState('pending')
+  const [filter, setFilter] = useState('')
   const [msg, setMsg] = useState('')
   const list = rows.filter((b) => !filter || b.status === filter)
   const setStatus = async (b: Row, status: string) => {
@@ -121,10 +121,27 @@ function Businesses({ rows, isAdmin, reload }: { rows: Row[]; isAdmin: boolean; 
     setMsg(error ? error.message : `${b.name} has a 90-day ${tier} trial.`)
     reload()
   }
+  const handOver = async (b: Row) => {
+    const email = window.prompt?.(`Hand "${b.name}" over to which owner? Enter the email they signed up to ICEBOX with:`)?.trim().toLowerCase()
+    if (!email) return
+    const { data: prof } = await supabase!.from('profiles').select('id').ilike('email', email.replace(/[%_\\]/g, (c) => '\\' + c)).maybeSingle()
+    if (!prof) return setMsg(`No ICEBOX account uses ${email}. Ask them to sign up first, then try again.`)
+    const old = b.owner_id
+    const steps = [
+      await supabase!.from('business_members').upsert({ business_id: b.id, user_id: prof.id, role: 'owner' }),
+      await supabase!.from('user_roles').upsert({ user_id: prof.id, role: 'business_owner' }, { onConflict: 'user_id,role', ignoreDuplicates: true }),
+      await supabase!.from('businesses').update({ owner_id: prof.id }).eq('id', b.id),
+      ...(old && old !== prof.id ? [await supabase!.from('business_members').delete().eq('business_id', b.id).eq('user_id', old)] : []),
+    ]
+    const err = steps.find((r) => r.error)?.error
+    setMsg(err ? err.message : `${b.name} now belongs to ${email}. They can manage it from their dashboard.`)
+    reload()
+  }
   return (
     <div>
       <div className="flex flex-wrap items-center gap-3">
-        <label className="label mb-0" htmlFor="bf">Show</label>
+        <Link to="/business/register" className="btn-primary py-2!">Add a business</Link>
+        <label className="label mb-0 ml-auto" htmlFor="bf">Show</label>
         <select id="bf" className="field max-w-xs" value={filter} onChange={(e) => setFilter(e.target.value)}>
           <option value="">All</option>{['pending', 'approved', 'rejected', 'suspended', 'deactivated'].map((s) => <option key={s} value={s}>{s}</option>)}
         </select>
@@ -148,6 +165,7 @@ function Businesses({ rows, isAdmin, reload }: { rows: Row[]; isAdmin: boolean; 
                   {b.status === 'pending' && <button className="btn-outline py-1.5!" onClick={() => setStatus(b, 'rejected')}>Reject</button>}
                   {b.status === 'approved' && <button className="btn-outline py-1.5!" onClick={() => setStatus(b, 'suspended')}>Suspend</button>}
                   {isAdmin && b.status === 'approved' && !sub && <button className="btn-outline py-1.5!" onClick={() => grantTrial(b, b.preferred_plan)}>Give 90-day trial</button>}
+                  {isAdmin && <button className="btn-outline py-1.5!" onClick={() => handOver(b)}>Hand over to owner</button>}
                 </div>
               </div>
               <details className="mt-3 text-sm">
