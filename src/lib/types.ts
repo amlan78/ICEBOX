@@ -96,3 +96,7 @@ export const emptyFilters: SearchFilters = {
   near: '',
   maxDistanceMiles: null,
 }
+
+export type AppRole = 'customer' | 'business_owner' | 'business_staff' | 'local_rep' | 'content_manager' | 'admin'
+export type BusinessStatus = 'pending' | 'approved' | 'rejected' | 'suspended' | 'deactivated'
+export type SubscriptionStatus = 'trial' | 'active' | 'past_due' | 'canceling' | 'canceled' | 'suspended'

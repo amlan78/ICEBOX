@@ -13,7 +13,10 @@ import About from './pages/About'
 import Home from './pages/Home'
 import MapPage from './pages/MapPage'
 import ListingDetail from './pages/ListingDetail'
-import { ComingSoon, Legal } from './pages/Misc'
+import { ComingSoon } from './pages/Misc'
+import { Privacy, Terms } from './pages/Legal'
+import Dashboard from './pages/Dashboard'
+import Admin from './pages/Admin'
 import NotFound from './pages/NotFound'
 import SearchPage from './pages/SearchPage'
 
@@ -44,8 +47,10 @@ export default function App() {
             <Route path="plan-my-trip" element={<ComingSoon title="Plan my trip" phase="Phase 4" text="An AI trip planner that builds itineraries from real ICEBOX listings only." />} />
             <Route path="map" element={<MapPage />} />
             <Route path="about" element={<About />} />
-            <Route path="privacy" element={<Legal title="Privacy policy" />} />
-            <Route path="terms" element={<Legal title="Terms of use" />} />
+            <Route path="privacy" element={<Privacy />} />
+            <Route path="terms" element={<Terms />} />
+            <Route path="dashboard" element={<Dashboard />} />
+            <Route path="admin" element={<Admin />} />
             <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>

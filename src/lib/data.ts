@@ -1,22 +1,20 @@
-// Data access. In demo mode everything reads from seed.ts; with Supabase
-// configured, catalog reads still use seed data until real listings exist,
-// while auth and registration go to Supabase. Swap each function's body for
-// a Supabase query once the tables are populated (see supabase/migrations).
-import { businesses, categories, destinations, listings } from './seed'
+// Data access over the catalog store (src/lib/store.ts): live Supabase data when
+// connected and populated, otherwise labelled sample data.
+import { store } from './store'
 import { milesBetween } from './geo'
 import type { Listing, ListingKind, SearchFilters } from './types'
 
-export const getDestinations = () => destinations
-export const getDestination = (slug: string) => destinations.find((d) => d.slug === slug)
-export const getCategories = (kind?: ListingKind) => (kind ? categories.filter((c) => c.kind === kind) : categories)
-export const getCategory = (slug: string) => categories.find((c) => c.slug === slug)
-export const getBusinesses = () => businesses
-export const getBusiness = (slug: string) => businesses.find((b) => b.slug === slug)
-export const getListing = (slug: string) => listings.find((l) => l.slug === slug)
-export const getListingsForBusiness = (slug: string) => listings.filter((l) => l.businessSlug === slug)
+export const getDestinations = () => store.destinations
+export const getDestination = (slug: string) => store.destinations.find((d) => d.slug === slug)
+export const getCategories = (kind?: ListingKind) => (kind ? store.categories.filter((c) => c.kind === kind) : store.categories)
+export const getCategory = (slug: string) => store.categories.find((c) => c.slug === slug)
+export const getBusinesses = () => store.businesses
+export const getBusiness = (slug: string) => store.businesses.find((b) => b.slug === slug)
+export const getListing = (slug: string) => store.listings.find((l) => l.slug === slug)
+export const getListingsForBusiness = (slug: string) => store.listings.filter((l) => l.businessSlug === slug)
 export const getListingsForDestination = (slug: string, kind?: ListingKind) =>
-  listings.filter((l) => l.destinationSlug === slug && (!kind || l.kind === kind))
-export const getFeatured = (kind?: ListingKind) => listings.filter((l) => l.featured && (!kind || l.kind === kind))
+  store.listings.filter((l) => l.destinationSlug === slug && (!kind || l.kind === kind))
+export const getFeatured = (kind?: ListingKind) => store.listings.filter((l) => l.featured && (!kind || l.kind === kind))
 
 export interface SearchResult {
   listing: Listing
@@ -28,7 +26,7 @@ export function searchListings(f: SearchFilters): SearchResult[] {
   const origin = f.near ? getDestination(f.near) : undefined
   const results: SearchResult[] = []
 
-  for (const l of listings) {
+  for (const l of store.listings) {
     if (f.kind && l.kind !== f.kind) continue
     if (f.destination && l.destinationSlug !== f.destination) continue
     if (f.category && l.categorySlug !== f.category) continue
@@ -102,3 +100,5 @@ export function currentSeason(d = new Date()): 'winter' | 'spring' | 'summer' | 
   if (m <= 8) return 'summer'
   return 'fall'
 }
+
+export const getPlans = () => store.plans

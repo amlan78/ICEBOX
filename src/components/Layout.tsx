@@ -44,7 +44,7 @@ export default function Layout() {
     setLastPath(pathname)
     setOpen(false)
   }
-  useEffect(() => window.scrollTo(0, 0), [pathname])
+  useEffect(() => { window.scrollTo(0, 0) }, [pathname])
 
   return (
     <div className="flex min-h-screen flex-col">

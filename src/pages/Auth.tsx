@@ -3,6 +3,7 @@ import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../lib/auth'
 import { supabase, isDemoMode } from '../lib/supabase'
 import { usePageMeta } from '../lib/meta'
+import { isStaffRole, useRoles } from '../lib/account'
 
 function safeNext(p: URLSearchParams) {
   const n = p.get('next') ?? '/account'
@@ -96,6 +97,7 @@ export function Login() {
 export function Account() {
   usePageMeta('My account')
   const { session, loading, signOut } = useAuth()
+  const roles = useRoles()
   if (loading) return <div className="container-x py-16">Loading…</div>
   if (!session) return <Navigate to="/login?next=/account" replace />
   return (
@@ -104,7 +106,8 @@ export function Account() {
       <p className="mt-2 text-deep/80">Signed in as {session.user.email}</p>
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
         <div className="rounded-sm bg-white p-5 ring-1 ring-deep/10"><h2 className="font-semibold">Saved favorites</h2><p className="mt-1 text-sm text-deep/70">Coming with the next update.</p></div>
-        <Link to="/business/register" className="rounded-sm bg-white p-5 ring-1 ring-deep/10 hover:shadow-md"><h2 className="font-semibold">Register a business</h2><p className="mt-1 text-sm text-deep/70">Apply to list on ICEBOX.</p></Link>
+        <Link to="/dashboard" className="rounded-sm bg-white p-5 ring-1 ring-deep/10 hover:shadow-md"><h2 className="font-semibold">Business dashboard</h2><p className="mt-1 text-sm text-deep/70">Register a business, manage listings, plan and billing.</p></Link>
+        {isStaffRole(roles) && <Link to="/admin" className="rounded-sm bg-night p-5 text-white hover:shadow-md"><h2 className="font-semibold">Admin portal</h2><p className="mt-1 text-sm text-white/70">Approvals, subscribers, revenue, users and plans.</p></Link>}
       </div>
       <button onClick={signOut} className="btn-outline mt-8">Sign out</button>
     </div>

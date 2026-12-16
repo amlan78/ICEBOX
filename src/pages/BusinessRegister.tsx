@@ -1,8 +1,8 @@
 import { useState, type FormEvent } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../lib/auth'
-import { getDestinations } from '../lib/data'
-import { plans } from '../lib/plans'
+import { getDestination, getDestinations } from '../lib/data'
+import { getPlans } from '../lib/data'
 import { businessCategories, slugify } from '../lib/seed'
 import { supabase, isDemoMode } from '../lib/supabase'
 import { usePageMeta } from '../lib/meta'
@@ -57,7 +57,7 @@ export default function BusinessRegister() {
       preferred_plan: v('plan'),
       terms_accepted_at: new Date().toISOString(),
       status: 'pending',
-      service_destination_ids: [], // resolved to destination ids once destinations are read from Supabase
+      service_destination_ids: areas.map((a) => getDestination(a)?.id).filter((id): id is string => !!id && id.length > 10),
     }).select('id').single()
     const err = err1 ?? (biz ? (await supabase.from('business_private').insert({
       business_id: biz.id,
@@ -77,7 +77,7 @@ export default function BusinessRegister() {
         <p className="mt-3 text-deep/80">
           {isDemoMode ? 'Preview mode: nothing was saved. Connect Supabase to store registrations.' : 'Your business is pending verification. We\'ll email you when an ICEBOX administrator approves it, and then it goes live in search.'}
         </p>
-        <Link to="/" className="btn-outline mt-6">Back to home</Link>
+        <Link to={isDemoMode ? '/' : '/dashboard'} className="btn-outline mt-6">{isDemoMode ? 'Back to home' : 'Go to your dashboard'}</Link>
       </div>
     )
   }
@@ -127,7 +127,7 @@ export default function BusinessRegister() {
             <p className="mt-1 text-xs text-deep/60">Only ICEBOX administrators see this. Photos and logo can be added from your dashboard after approval.</p></div>
           <div><span className="label">Preferred plan *</span>
             <div className="grid gap-2 sm:grid-cols-3">
-              {plans.map((p) => (
+              {getPlans().map((p) => (
                 <label key={p.tier} className="flex cursor-pointer items-center gap-2 rounded-xl border border-deep/15 p-3 text-sm has-[:checked]:border-ember has-[:checked]:bg-ember/5">
                   <input type="radio" name="plan" value={p.tier} defaultChecked={p.tier === initialPlan} required />
                   <span><span className="font-semibold">{p.name}</span><br /><span className="text-deep/60">${p.monthly}/mo</span></span>

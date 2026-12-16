@@ -12,13 +12,3 @@ export function ComingSoon({ title, text, phase }: { title: string; text: string
     </div>
   )
 }
-
-export function Legal({ title }: { title: string }) {
-  usePageMeta(title)
-  return (
-    <div className="container-x max-w-2xl py-16">
-      <h1 className="font-display text-6xl leading-none">{title}</h1>
-      <p className="mt-4 text-deep/80">Placeholder. The final {title.toLowerCase()} must be written and reviewed before launch.</p>
-    </div>
-  )
-}

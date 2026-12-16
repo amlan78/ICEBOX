@@ -8,7 +8,7 @@ const fallbackTheme: Record<string, string> = {
 }
 
 export default function Photo({ k, alt, className = '', eager = false }: { k: string; alt: string; className?: string; eager?: boolean }) {
-  const url = photoUrl(k)
+  const url = /^(https?:|\/|data:)/.test(k) ? k : photoUrl(k)
   if (url) return <img src={url} alt={alt} loading={eager ? 'eager' : 'lazy'} className={`object-cover ${className}`} />
   return <Scene theme={fallbackTheme[k] ?? 'lake'} className={className} label={alt} />
 }
