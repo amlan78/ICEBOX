@@ -1,0 +1,9 @@
+{
+  "name": "ICEBOX - Discover the North",
+  "short_name": "ICEBOX",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f9fc",
+  "theme_color": "#0b1d2e",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
